@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#0e3472">
+  <title>{{ 'Create account' if mode == 'register' else 'Sign in' }} | Attendance Manager</title>
+  <link rel="icon" href="{{ url_for('static', filename='attendance-manager-logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-branding" aria-label="About Attendance Manager">
+      <div class="auth-brand-header"><img src="{{ url_for('static', filename='attendance-manager-logo.svg') }}" alt="" class="brand-logo"><span>Attendance <span class="text-teal">Manager</span></span></div>
+      <div class="auth-story">
+        <span class="eyebrow light"><span class="pulse-dot"></span> ATTENDANCE, ORGANIZED</span>
+        <h1>Attendance and academics,<br><span>clearly organized.</span></h1>
+        <p>Track attendance, manage timetables and assignments, and stay updated with college notices — all in one place.</p>
+        <div class="auth-preview">
+          <div class="mini-calendar">✦</div>
+          <div><b>Everything that matters</b><span>One organized student workspace</span></div>
+          <div class="preview-check">✓</div>
+        </div>
+      </div>
+      <div class="auth-foot">KCC Institute of Technology <span>•</span> B.Tech CSE Mini Project 2026–27</div>
+      <div class="decor-circle circle-one"></div><div class="decor-circle circle-two"></div>
+    </section>
+    <section class="auth-right">
+      <div class="auth-mobile-brand"><img src="{{ url_for('static', filename='attendance-manager-logo.svg') }}" alt=""><b>Attendance <span class="text-teal">Manager</span></b></div>
+      <div class="auth-form-card">
+        <span class="eyebrow">WELCOME TO ATTENDANCE MANAGER</span>
+        <h2>{{ 'Create your account' if mode == 'register' else 'Welcome back' }}</h2>
+        <p class="muted auth-description">{{ 'Manage attendance and academic tasks in one place.' if mode == 'register' else 'Sign in to pick up right where you left off.' }}</p>
+        <form id="authForm" data-mode="{{ mode }}">
+          {% if mode == 'register' %}
+          <label for="name">Full name</label><input type="text" id="name" name="name" placeholder="e.g. Anusha Yadav" autocomplete="name" minlength="2" maxlength="80" required>
+          <label for="roll_number">College roll number</label><input type="text" id="roll_number" name="roll_number" placeholder="Your roll number" minlength="5" maxlength="22" required>
+          {% endif %}
+          <label for="email">Email address</label><input type="email" id="email" name="email" placeholder="student@example.com" autocomplete="email" required>
+          <label for="password">Password</label><input type="password" id="password" name="password" placeholder="{{ 'At least 8 characters' if mode == 'register' else 'Enter your password' }}" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" {% if mode == 'register' %}minlength="8"{% endif %} required>
+          <p id="authError" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn primary full auth-submit">{{ 'Create student account' if mode == 'register' else 'Sign in to dashboard' }} <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">{% if mode == 'register' %}Already have an account? <a href="/login">Sign in</a>{% else %}New to Attendance Manager? <a href="/register">Create an account</a>{% endif %}</p>
+        <div class="auth-note">🔒 Secure student access · Administrator accounts are created separately</div>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='auth.js') }}" defer></script>
+</body>
+</html>
