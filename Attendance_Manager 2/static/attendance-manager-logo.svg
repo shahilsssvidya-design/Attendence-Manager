@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Attendance Manager logo">
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="#f3f8ff"/>
-  <rect x="30" y="28" width="68" height="76" rx="13" fill="#ffffff" stroke="#1769d2" stroke-width="7"/>
-  <path d="M45 20v17M83 20v17" stroke="#1769d2" stroke-width="7" stroke-linecap="round"/>
-  <path d="M43 55h15M43 72h15" stroke="#1769d2" stroke-width="6" stroke-linecap="round"/>
-  <path d="m67 69 8 8 15-18" fill="none" stroke="#0eae83" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M43 88h15" stroke="#0eae83" stroke-width="6" stroke-linecap="round"/>
-</svg>
